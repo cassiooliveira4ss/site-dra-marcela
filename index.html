@@ -18,8 +18,35 @@
   <!-- Ícones Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+  <!-- Lenis Smooth Scroll CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css">
+
   <!-- Estilos Customizados -->
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Schema Markup (JSON-LD) para SEO / GEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    "name": "Dra. Marcela Devido",
+    "image": "https://dramarceladevido.com.br/assets/images/hero-dra-marcela.jpg",
+    "url": "https://dramarceladevido.com.br/",
+    "telephone": "+5511997219898",
+    "medicalSpecialty": "Cardiology",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Cristiano Viana, 401, Cj 1106",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "postalCode": "05411-000",
+      "addressCountry": "BR"
+    },
+    "sameAs": [
+      "https://www.instagram.com/dra_marceladevido/"
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -32,14 +59,10 @@
       </a>
 
       <nav class="nav-menu" id="navMenu">
-        <a href="#inicio" class="nav-link">Início</a>
         <a href="#sobre" class="nav-link">Sobre Mim</a>
-        <a href="#procedimentos" class="nav-link">Procedimentos</a>
+        <a href="#procedimentos" class="nav-link">Especialidades</a>
         <a href="#congenitas" class="nav-link">Cardiopatias Congênitas</a>
-        <a href="#comofunciona" class="nav-link">Como Funciona</a>
         <a href="#depoimentos" class="nav-link">Depoimentos</a>
-        <a href="#namidia" class="nav-link">Na Mídia</a>
-        <a href="#faq" class="nav-link">Dúvidas</a>
         <a href="#contato" class="nav-link">Contato</a>
       </nav>
 
@@ -68,11 +91,11 @@
           </div>
 
           <h1 class="hero-title">
-            Compromisso com a sua saúde e com as <span>mais modernas práticas da cardiologia</span>
+            Cardiologia Clínica e Especialista em <span>Cardiopatias Congênitas do Adulto</span>
           </h1>
 
           <p class="hero-description">
-            Atendimento cardiológico completo, com olhar preciso e escuta atenta. Da prevenção personalizada ao tratamento de casos complexos e cardiopatias congênitas no adulto, conte com a Dra. Marcela Devido para acompanhar cada batimento com excelência científica e acolhimento humanizado.
+            Atendimento cardiológico completo em São Paulo, com foco em diagnóstico preciso, prevenção e condução de casos complexos. Excelência científica e acolhimento humanizado para cada paciente.
           </p>
 
           <div class="hero-actions">
@@ -162,82 +185,62 @@
     </div>
   </section>
 
-  <!-- ==================== DEPOIMENTOS ==================== -->
-  <section class="testimonials" id="depoimentos">
+  <!-- ==================== SOBRE A MÉDICA ==================== -->
+  <section class="about" id="sobre">
     <div class="container">
-      <div class="text-center">
-        <span class="section-tag">Depoimentos Reais</span>
-        <h2 class="section-title">O que dizem os nossos pacientes</h2>
-        <p class="section-subtitle">Histórias reais de quem confiou a saúde do coração à precisão, acolhimento e dedicação da Dra. Marcela Devido.</p>
-      </div>
+      <div class="about-grid">
+        <div class="about-image-wrap">
+          <div class="about-image-card">
+            <img src="assets/images/sobre-dra-marcela.jpg" alt="Dra. Marcela Devido - Médica Cardiologista Formada pela USP" loading="lazy" decoding="async">
+          </div>
+          <div class="about-crm-tag">
+            CRM: 150797-SP | RQE Nº: 89500
+          </div>
+        </div>
 
-      <div class="testimonials-slider-wrap">
-        <div class="testimonials-track">
-          <!-- Card 1 -->
-          <div class="testimonial-card">
-            <i class="fa-solid fa-quote-right testimonial-quote-icon"></i>
-            <div class="stars">
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
+        <div class="about-content">
+          <span class="section-tag">Formação & Trajetória</span>
+          <h2 class="about-name">Dra. Marcela Devido</h2>
+          <p class="about-role">Cardiologia Clínica | Cardiopatias Congênitas do Adulto | Ecocardiografia</p>
+
+          <p class="about-bio">
+            Com sólida formação pela Universidade de São Paulo (USP) e atuação de destaque na área cardiovascular, a Dra. Marcela Devido é referência nacional no cuidado de pacientes adultos com cardiopatias congênitas. Sua trajetória reúne rigor técnico, vivência em centros de alta complexidade e compromisso com o ensino médico.
+          </p>
+
+          <div class="about-features">
+            <div class="about-feature-item">
+              <i class="fa-solid fa-check-circle about-feature-icon"></i>
+              <p class="about-feature-text">
+                <strong>Graduação e Especialização pela USP:</strong> Graduada em Medicina pela FMUSP, com residência em Clínica Médica e Cardiologia pelo Hospital das Clínicas (HC-FMUSP).
+              </p>
             </div>
-            <p class="testimonial-text">
-              "Dra. Marcela. Hoje parei um instante para pensar em tudo o que já vivi — e me dei conta de que uma parte essencial da minha história passa por você. Quero expressar, do fundo do coração, minha gratidão. Você não apenas cuidou de mim com competência e dedicação, mas salvou a minha vida. Seu olhar atento, sua calma e conhecimento fizeram toda a diferença."
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar">A</div>
-              <div>
-                <span class="author-name">Aline S.</span>
-                <span class="author-detail">Paciente Acompanhada</span>
-              </div>
+
+            <div class="about-feature-item">
+              <i class="fa-solid fa-check-circle about-feature-icon"></i>
+              <p class="about-feature-text">
+                <strong>Especialista pelo InCor-USP:</strong> Especialização em Cardiopatias Congênitas do Adulto pelo Instituto do Coração (InCor), um dos maiores polos da cardiologia mundial.
+              </p>
+            </div>
+
+            <div class="about-feature-item">
+              <i class="fa-solid fa-check-circle about-feature-icon"></i>
+              <p class="about-feature-text">
+                <strong>Docência e Produção Científica:</strong> Professora de Propedêutica Cardiológica na USP, autora de capítulos de livros acadêmicos e coordenadora de cursos de Cardiopatias Congênitas no InCor.
+              </p>
+            </div>
+
+            <div class="about-feature-item">
+              <i class="fa-solid fa-check-circle about-feature-icon"></i>
+              <p class="about-feature-text">
+                <strong>Ecocardiografia e Imagem:</strong> Certificação pelo Departamento de Imagem Cardiovascular (DIC) e formação complementar no Hospital Alemão Oswaldo Cruz.
+              </p>
             </div>
           </div>
 
-          <!-- Card 2 -->
-          <div class="testimonial-card">
-            <i class="fa-solid fa-quote-right testimonial-quote-icon"></i>
-            <div class="stars">
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-            </div>
-            <p class="testimonial-text">
-              "Procurei a Dra. Marcela para uma consulta geral e para observar meu colesterol. Encontrei uma médica extremamente bem formada — e em constante formação —, bem como perspicaz e clara durante a consulta e na análise dos exames. Recomendo vivamente seu trabalho, por todo acolhimento e profissionalismo de alta qualidade."
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar">M</div>
-              <div>
-                <span class="author-name">Maíra R.</span>
-                <span class="author-detail">Check-up & Prevenção</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="testimonial-card">
-            <i class="fa-solid fa-quote-right testimonial-quote-icon"></i>
-            <div class="stars">
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-            </div>
-            <p class="testimonial-text">
-              "Muito atenciosa, explica em detalhes o problema e se interessa genuinamente pelo paciente. É uma médica com muito conhecimento e atenção rara nos dias de hoje. A condução do meu tratamento foi impecável!"
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar">C</div>
-              <div>
-                <span class="author-name">Cristiane</span>
-                <span class="author-detail">Consulta Cardiológica</span>
-              </div>
-            </div>
-          </div>
+          <a href="https://wa.me/5511997219898?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20consulta%20de%20avalia%C3%A7%C3%A3o%20com%20Dra.%20Marcela%20Devido" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>Agendar Consulta com a Dra. Marcela</span>
+          </a>
         </div>
       </div>
     </div>
@@ -358,76 +361,15 @@
     </div>
   </section>
 
-  <!-- ==================== SOBRE A MÉDICA ==================== -->
-  <section class="about" id="sobre">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-image-wrap">
-          <div class="about-image-card">
-            <img src="assets/images/sobre-dra-marcela.jpg" alt="Dra. Marcela Devido - Médica Cardiologista Formada pela USP" loading="lazy" decoding="async">
-          </div>
-          <div class="about-crm-tag">
-            CRM: 150797-SP | RQE Nº: 89500
-          </div>
-        </div>
-
-        <div class="about-content">
-          <span class="section-tag light">Formação & Trajetória</span>
-          <h2 class="about-name">Dra. Marcela Devido</h2>
-          <p class="about-role">Cardiologia Clínica | Cardiopatias Congênitas do Adulto | Ecocardiografia</p>
-
-          <p class="about-bio">
-            Com sólida formação pela Universidade de São Paulo (USP) e atuação de destaque na área cardiovascular, a Dra. Marcela Devido é referência nacional no cuidado de pacientes adultos com cardiopatias congênitas. Sua trajetória reúne rigor técnico, vivência em centros de alta complexidade e compromisso com o ensino médico.
-          </p>
-
-          <div class="about-features">
-            <div class="about-feature-item">
-              <i class="fa-solid fa-check-circle about-feature-icon"></i>
-              <p class="about-feature-text">
-                <strong>Graduação e Especialização pela USP:</strong> Graduada em Medicina pela FMUSP, com residência em Clínica Médica e Cardiologia pelo Hospital das Clínicas (HC-FMUSP).
-              </p>
-            </div>
-
-            <div class="about-feature-item">
-              <i class="fa-solid fa-check-circle about-feature-icon"></i>
-              <p class="about-feature-text">
-                <strong>Especialista pelo InCor-USP:</strong> Especialização em Cardiopatias Congênitas do Adulto pelo Instituto do Coração (InCor), um dos maiores polos da cardiologia mundial.
-              </p>
-            </div>
-
-            <div class="about-feature-item">
-              <i class="fa-solid fa-check-circle about-feature-icon"></i>
-              <p class="about-feature-text">
-                <strong>Docência e Produção Científica:</strong> Professora de Propedêutica Cardiológica na USP, autora de capítulos de livros acadêmicos e coordenadora de cursos de Cardiopatias Congênitas no InCor.
-              </p>
-            </div>
-
-            <div class="about-feature-item">
-              <i class="fa-solid fa-check-circle about-feature-icon"></i>
-              <p class="about-feature-text">
-                <strong>Ecocardiografia e Imagem:</strong> Certificação pelo Departamento de Imagem Cardiovascular (DIC) e formação complementar no Hospital Alemão Oswaldo Cruz.
-              </p>
-            </div>
-          </div>
-
-          <a href="https://wa.me/5511997219898?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20consulta%20de%20avalia%C3%A7%C3%A3o%20com%20Dra.%20Marcela%20Devido" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            <i class="fa-brands fa-whatsapp"></i>
-            <span>Agendar Consulta com a Dra. Marcela</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ==================== DESTAQUE: CARDIOPATIAS CONGÊNITAS ==================== -->
   <section class="congenital-specialty" id="congenitas">
     <div class="container">
       <div class="congenital-grid">
         <div class="congenital-content">
-          <span class="section-tag">Referência Nacional</span>
-          <h2 class="section-title">Cardiopatias Congênitas do Adulto</h2>
+          <span class="section-tag light">Referência Nacional</span>
+          <h2 class="section-title light">Cardiopatias Congênitas do Adulto</h2>
           <p class="congenital-text">
-            Pacientes que nasceram com malformações cardíacas e passaram por cirurgias na infância necessitam de acompanhamento cardiológico especializado ao longo de toda a vida adulta. A Dra. Marcela Devido oferece condução clínica meticulosa, com monitoramento preventivo de arritmias, insuficiência cardíaca e saúde valvular.
+            As cardiopatias congênitas no adulto são malformações estruturais do coração presentes desde o nascimento que exigem acompanhamento cardiológico contínuo. Pacientes operados na infância precisam de monitoramento preventivo especializado de arritmias, insuficiência cardíaca e saúde valvular. A Dra. Marcela Devido oferece condução clínica meticulosa para garantir longevidade com qualidade de vida.
           </p>
 
           <div class="congenital-bullets">
@@ -599,7 +541,7 @@
           </button>
           <div class="faq-answer">
             <p>
-              A avaliação inicial é um momento essencial para entender todo o seu histórico de saúde. Durante a consulta, a Dra. Marcela realiza uma escuta detalhada de sintomas, hábitos de vida e histórico familiar. Com base nisso, define se há necessidade de exames complementares (como ecocardiograma, mapa/holter, exames de sangue ou testes genéticos) e traça um plano de conduta personalizado e claro.
+              A avaliação inicial com a Dra. Marcela Devido é uma consulta cardiológica completa voltada para entender todo o seu histórico de saúde. A consulta envolve uma escuta detalhada de sintomas, hábitos de vida e histórico familiar, definindo a necessidade de exames complementares para traçar um plano de conduta personalizado e claro.
             </p>
           </div>
         </div>
@@ -612,7 +554,7 @@
           </button>
           <div class="faq-answer">
             <p>
-              O exame de risco cirúrgico é fundamental para garantir a segurança antes de procedimentos médicos. A Dra. Marcela analisa com rigor seu estado cardiológico atual, doenças pré-existentes, medicações em uso e exames prévios, emitindo um parecer técnico fundamentado para orientar o cirurgião e o anestesista.
+              A avaliação de risco cirúrgico pré-operatório é uma análise clínica rigorosa que avalia o estado cardiológico atual do paciente, doenças pré-existentes, medicações em uso e exames prévios. O objetivo é emitir um parecer técnico para orientar o cirurgião e o anestesista, garantindo a máxima segurança antes de procedimentos médicos.
             </p>
           </div>
         </div>
@@ -659,6 +601,87 @@
     </div>
   </section>
 
+  <!-- ==================== DEPOIMENTOS ==================== -->
+  <section class="testimonials" id="depoimentos">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-tag">Depoimentos Reais</span>
+        <h2 class="section-title">O que dizem os nossos pacientes</h2>
+        <p class="section-subtitle">Histórias reais de quem confiou a saúde do coração à precisão, acolhimento e dedicação da Dra. Marcela Devido.</p>
+      </div>
+
+      <div class="testimonials-slider-wrap">
+        <div class="testimonials-track">
+          <!-- Card 1 -->
+          <div class="testimonial-card">
+            <i class="fa-solid fa-quote-right testimonial-quote-icon"></i>
+            <div class="stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">
+              "Dra. Marcela. Hoje parei um instante para pensar em tudo o que já vivi — e me dei conta de que uma parte essencial da minha história passa por você. Quero expressar, do fundo do coração, minha gratidão. Você não apenas cuidou de mim com competência e dedicação, mas salvou a minha vida. Seu olhar atento, sua calma e conhecimento fizeram toda a diferença."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">A</div>
+              <div>
+                <span class="author-name">Aline S.</span>
+                <span class="author-detail">Paciente Acompanhada</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="testimonial-card">
+            <i class="fa-solid fa-quote-right testimonial-quote-icon"></i>
+            <div class="stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">
+              "Procurei a Dra. Marcela para uma consulta geral e para observar meu colesterol. Encontrei uma médica extremamente bem formada — e em constante formação —, bem como perspicaz e clara durante a consulta e na análise dos exames. Recomendo vivamente seu trabalho, por todo acolhimento e profissionalismo de alta qualidade."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">M</div>
+              <div>
+                <span class="author-name">Maíra R.</span>
+                <span class="author-detail">Check-up & Prevenção</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="testimonial-card">
+            <i class="fa-solid fa-quote-right testimonial-quote-icon"></i>
+            <div class="stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">
+              "Muito atenciosa, explica em detalhes o problema e se interessa genuinamente pelo paciente. É uma médica com muito conhecimento e atenção rara nos dias de hoje. A condução do meu tratamento foi impecável!"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">C</div>
+              <div>
+                <span class="author-name">Cristiane</span>
+                <span class="author-detail">Consulta Cardiológica</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== LOCALIZAÇÃO & CONSULTÓRIO ==================== -->
   <section class="location-section" id="contato">
     <div class="container">
@@ -693,7 +716,7 @@
           </p>
         </div>
 
-        <div class="location-card">
+        <a href="https://wa.me/5511997219898?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20o%20consult%C3%B3rio" target="_blank" rel="noopener noreferrer" class="location-card" style="display:block; text-decoration:none; color:inherit;">
           <div class="location-icon-wrap">
             <i class="fa-solid fa-phone"></i>
           </div>
@@ -703,7 +726,7 @@
             Reembolso médico facilitado<br>
             Atendimento ágil e acolhedor
           </p>
-        </div>
+        </a>
       </div>
     </div>
   </section>
@@ -787,6 +810,11 @@
     <i class="fa-brands fa-whatsapp"></i>
     <span>Agende sua Consulta</span>
   </a>
+
+  <!-- GSAP, ScrollTrigger & Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
 
   <!-- Script JS -->
   <script src="js/main.js"></script>

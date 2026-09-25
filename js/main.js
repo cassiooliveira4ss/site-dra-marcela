@@ -1,10 +1,39 @@
 /**
  * JAVASCRIPT PRINCIPAL - SITE DRA. MARCELA DEVIDO
- * Controles de Navegação, Animações e Interatividade
+ * Controles de Navegação, Animações (GSAP) e Smooth Scroll (Lenis)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. HEADER SCROLL & BACKDROP
+  // 1. LENIS SMOOTH SCROLL E INTEGRAÇÃO GSAP
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    orientation: 'vertical',
+    gestureOrientation: 'vertical',
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    touchMultiplier: 1.5,
+  });
+
+  // Sincronizando o ScrollTrigger com o Lenis via ticker do GSAP (Loop único, zero delay)
+  if (typeof ScrollTrigger !== 'undefined' && typeof gsap !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    function fallbackRaf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(fallbackRaf);
+    }
+    requestAnimationFrame(fallbackRaf);
+  }
+
+  // 2. HEADER SCROLL & BACKDROP
   const header = document.querySelector('.header');
   const handleScroll = () => {
     if (window.scrollY > 40) {
@@ -16,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
 
-  // 2. MENU MOBILE TOGGLE
+  // 3. MENU MOBILE TOGGLE
   const navToggle = document.querySelector('.nav-toggle');
   const navMenu = document.querySelector('.nav-menu');
   const navLinks = document.querySelectorAll('.nav-link');
@@ -51,14 +80,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. ANIMAÇÃO DE CONTADORES NUMÉRICOS (STATS)
+  // 4. SCROLL PARA LINKS INTERNOS USANDO LENIS
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#' || !targetId) return;
+      
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        lenis.scrollTo(targetElement, { offset: -80, duration: 1.2 });
+      }
+    });
+  });
+
+  // 5. ANIMAÇÃO DE CONTADORES NUMÉRICOS (STATS)
   const statNumbers = document.querySelectorAll('.stat-number');
   let statsAnimated = false;
 
   const animateCounters = () => {
     statNumbers.forEach(counter => {
       const target = parseInt(counter.getAttribute('data-target'), 10);
-      const duration = 2000; // 2 segundos
+      const duration = 2000;
       const stepTime = 20;
       const totalSteps = duration / stepTime;
       const increment = target / totalSteps;
@@ -77,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const statsSection = document.querySelector('.stats-bar');
-  if (statsSection && 'IntersectionObserver' in window) {
+  if (statsSection && typeof IntersectionObserver !== 'undefined') {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting && !statsAnimated) {
@@ -92,9 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
     animateCounters();
   }
 
-  // 4. PERGUNTAS FREQUENTES (FAQ ACORDEÃO)
+  // 6. PERGUNTAS FREQUENTES (FAQ ACORDEÃO)
   const faqItems = document.querySelectorAll('.faq-item');
-
   faqItems.forEach(item => {
     const questionBtn = item.querySelector('.faq-question');
     if (!questionBtn) return;
@@ -102,7 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
     questionBtn.addEventListener('click', () => {
       const isActive = item.classList.contains('active');
 
-      // Fecha todos os outros itens para manter elegância
       faqItems.forEach(otherItem => {
         if (otherItem !== item) {
           otherItem.classList.remove('active');
@@ -111,7 +152,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Alterna o item atual
       if (isActive) {
         item.classList.remove('active');
         questionBtn.setAttribute('aria-expanded', 'false');
@@ -119,27 +159,69 @@ document.addEventListener('DOMContentLoaded', () => {
         item.classList.add('active');
         questionBtn.setAttribute('aria-expanded', 'true');
       }
+
+      // Atualiza o ScrollTrigger após a transição do acordeão
+      setTimeout(() => {
+        if (typeof ScrollTrigger !== 'undefined') {
+          ScrollTrigger.refresh();
+        }
+      }, 350);
     });
   });
 
-  // 5. ANIMAÇÕES DE ENTRADA SUAVE (FADE IN ON SCROLL)
-  const revealElements = document.querySelectorAll('.procedure-card, .testimonial-card, .step-card, .location-card, .about-feature-item');
-  if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  // 7. ANIMAÇÕES GSAP (PARALLAX & FADE)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  if (!prefersReducedMotion && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    // Parallax refinado no badge flutuante do Hero
+    const isMobile = window.innerWidth <= 768;
+    gsap.to(".hero-floating-badge", {
+      y: isMobile ? -40 : -85,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: 1.2,
+        invalidateOnRefresh: true,
+      }
+    });
+
+    // Contraste sutil de profundidade na imagem da médica
+    gsap.to(".hero-image-card", {
+      y: isMobile ? 15 : 30,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: 1.5,
+        invalidateOnRefresh: true,
+      }
+    });
+
+    // Fade up elements fluido ao entrarem no viewport
+    const revealElements = gsap.utils.toArray('.procedure-card, .testimonial-card, .step-card, .location-card, .about-feature-item');
     revealElements.forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-      revealObserver.observe(el);
+      gsap.fromTo(el, 
+        { autoAlpha: 0, y: 35 }, 
+        {
+          duration: 0.8, 
+          autoAlpha: 1, 
+          y: 0, 
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none none"
+          }
+        }
+      );
+    });
+
+    // Recalibra marcadores quando todos os assets e imagens terminarem de carregar
+    window.addEventListener('load', () => {
+      ScrollTrigger.refresh();
     });
   }
 });
