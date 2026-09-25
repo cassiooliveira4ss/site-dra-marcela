@@ -1,0 +1,38 @@
+# robots.txt para Dra. Marcela Devido - Cardiologista
+# https://dramarceladevido.com.br/
+
+User-agent: *
+Allow: /
+Disallow: /assets/private/
+
+# Rastreadores de Mecanismos de Busca Tradicionais
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Rastreadores de Motores Generativos e IA (GEO / LLMO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Mapa do Site (XML Sitemap)
+Sitemap: https://dramarceladevido.com.br/sitemap.xml
