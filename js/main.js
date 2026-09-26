@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         e.preventDefault();
-        lenis.scrollTo(targetElement, { offset: -80, duration: 1.2 });
+        lenis.scrollTo(targetElement, { offset: -90, duration: 1.2 });
       }
     });
   });
