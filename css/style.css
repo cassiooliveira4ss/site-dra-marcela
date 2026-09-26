@@ -330,26 +330,32 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 1.5rem;
+  gap: clamp(0.5rem, 1vw, 1.5rem);
+  padding: clamp(0.55rem, 0.45rem + 0.3vw, 0.85rem) clamp(0.75rem, 1.8vw, 2rem);
   max-width: var(--content-max);
   margin: 0 auto;
+  width: 100%;
+  min-width: 0;
 }
 
 .brand-logo {
   display: flex;
   flex-direction: column;
   justify-self: start;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: clamp(1.1rem, 0.96rem + 0.32vw, 1.35rem);
   font-weight: 600;
   color: #ffffff;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
+  white-space: nowrap;
 }
 
 .brand-name span {
@@ -358,10 +364,10 @@ ul {
 
 .brand-title {
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: clamp(0.54rem, 0.48rem + 0.1vw, 0.68rem);
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.65);
-  letter-spacing: 0.15em;
+  letter-spacing: clamp(0.05em, 0.03em + 0.06vw, 0.12em);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -369,19 +375,22 @@ ul {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 1.8rem;
+  gap: clamp(0.35rem, 0.2rem + 0.8vw, 1.5rem);
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 .nav-link {
   font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-size: clamp(0.72rem, 0.68rem + 0.12vw, 0.86rem);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.82);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: clamp(0.01em, 0.005em + 0.02vw, 0.04em);
   position: relative;
-  padding: 0.4rem 0;
+  padding: 0.35rem clamp(0.12rem, 0.15vw, 0.35rem);
   white-space: nowrap;
+  transition: var(--transition);
 }
 
 .nav-link::after {
@@ -406,11 +415,19 @@ ul {
 .nav-cta {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-cta .btn {
+  padding: clamp(0.48rem, 0.4rem + 0.2vw, 0.75rem) clamp(0.7rem, 0.55rem + 0.45vw, 1.35rem);
+  font-size: clamp(0.76rem, 0.72rem + 0.12vw, 0.9rem);
+  gap: 0.45rem;
+  white-space: nowrap;
 }
 
 .nav-toggle {
   display: none;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   color: #ffffff;
   cursor: pointer;
   padding: 0.4rem;
@@ -424,7 +441,7 @@ ul {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 7.5rem 0 4rem;
+  padding: clamp(5.5rem, 8vh, 7.5rem) 0 clamp(2.5rem, 5vh, 4rem);
   background: radial-gradient(circle at 85% 30%, #3f0917 0%, #20050d 55%, #100206 100%);
   color: #ffffff;
   overflow: hidden;
@@ -492,7 +509,7 @@ ul {
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.4rem);
   font-weight: 600;
   line-height: 1.18;
   margin-bottom: 1.25rem;
@@ -571,7 +588,8 @@ ul {
 
 .hero-image-card img {
   width: 100%;
-  height: 570px;
+  height: clamp(380px, 45vh + 10vw, 570px);
+  max-height: 570px;
   object-fit: cover;
   object-position: top center;
   transition: transform 0.6s ease;
@@ -2025,22 +2043,46 @@ ul {
   }
 }
 
-@media (max-width: 1200px) {
+/* Adaptação fina para Notebooks / Monitores compactos (1081px a 1300px) */
+@media (max-width: 1300px) {
+  .nav-menu {
+    gap: clamp(0.3rem, 0.45vw, 0.75rem);
+  }
+  .nav-link {
+    font-size: 0.74rem;
+    letter-spacing: 0.01em;
+    padding: 0.25rem 0.15rem;
+  }
+  .brand-title {
+    font-size: 0.55rem;
+    letter-spacing: 0.06em;
+  }
+  .nav-cta .btn {
+    padding: 0.48rem 0.8rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* Transição do Menu Mobile / Tablet */
+@media (max-width: 1080px) {
   .nav-menu {
     position: fixed;
-    top: 72px;
+    top: 64px;
     left: 0;
     width: 100%;
     background: rgba(18, 4, 9, 0.98);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     flex-direction: column;
-    padding: 2.5rem 1.5rem;
-    gap: 1.5rem;
+    padding: 2.25rem 1.5rem;
+    gap: 1.35rem;
     transform: translateY(-150%);
     opacity: 0;
     visibility: hidden;
     transition: var(--transition-smooth);
     border-bottom: 1px solid rgba(107, 15, 36, 0.25);
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
   }
 
   .nav-menu.open {
